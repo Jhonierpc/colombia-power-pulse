@@ -1,0 +1,27 @@
+[project]
+name = "power-pulse"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dagster",
+    "dagster-dbt",
+    "dbt-duckdb",
+    "dlt[filesystem,duckdb,deltalake]",
+    "duckdb>=1.4,<1.6",
+    "deltalake",
+    "pyarrow",
+    "requests",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

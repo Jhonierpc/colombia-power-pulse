@@ -1,0 +1,9 @@
+name: power_pulse
+version: "1.0.0"
+profile: power_pulse
+model-paths: [models]
+models:
+  power_pulse:
+    +materialized: table
+flags:
+  send_anonymous_usage_stats: false

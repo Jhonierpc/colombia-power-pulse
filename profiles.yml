@@ -1,0 +1,9 @@
+power_pulse:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: data/pulse.duckdb
+      threads: 1
+      settings:
+        extension_directory: "{{ env_var('PULSE_EXTENSIONS', 'data/extensions') }}"

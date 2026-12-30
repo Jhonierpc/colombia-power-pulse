@@ -27,11 +27,21 @@ __pycache__/
 .pytest_cache/
 
 # --- Específico del stack del proyecto: añadir debajo ---
+/data/
+target/
+logs/
+.dagster/
+.tmp_dagster_home_*/
+.ruff_cache/
+.user.yml
+*.duckdb*
+dbt_packages/
 
 # --- Documentación y agentes: viven en la carpeta del proyecto del vault, fuera de este repo ---
 /AGENTS.md
 /CLAUDE.md
 /STATE.md
-/docs/
+/docs/*
+!/docs/adr/
 /.agents/
 /.claude/

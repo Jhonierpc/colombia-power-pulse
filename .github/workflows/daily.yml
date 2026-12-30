@@ -1,0 +1,27 @@
+name: Daily prices
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 13 * * *" # 08:00 in Colombia
+
+permissions:
+  contents: read
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: uv run dagster job execute -m power_pulse.definitions -j daily_prices
+      - name: Retain the spike output for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: prices
+          path: |
+            data/bronze/prices/
+            data/silver/prices/
+          retention-days: 7
+          if-no-files-found: error

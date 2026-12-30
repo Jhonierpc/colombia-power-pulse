@@ -1,0 +1,37 @@
+# --- Sistema / editores ---
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Secretos ---
+.env
+.env.*
+!.env.example
+
+# --- Agentes: configuración local ---
+.claude/settings.local.json
+
+# --- Dependencias y builds (comunes) ---
+node_modules/
+dist/
+build/
+out/
+coverage/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# --- Específico del stack del proyecto: añadir debajo ---
+
+# --- Documentación y agentes: viven en la carpeta del proyecto del vault, fuera de este repo ---
+/AGENTS.md
+/CLAUDE.md
+/STATE.md
+/docs/
+/.agents/
+/.claude/

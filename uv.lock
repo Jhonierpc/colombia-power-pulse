@@ -1189,6 +1189,7 @@ dependencies = [
     { name = "dlt", extra = ["deltalake", "duckdb", "filesystem"] },
     { name = "duckdb" },
     { name = "pyarrow" },
+    { name = "python-dotenv" },
     { name = "requests" },
 ]
 
@@ -1207,6 +1208,7 @@ requires-dist = [
     { name = "dlt", extras = ["filesystem", "duckdb", "deltalake"] },
     { name = "duckdb", specifier = ">=1.4,<1.6" },
     { name = "pyarrow" },
+    { name = "python-dotenv", specifier = ">=1.2.5" },
     { name = "requests" },
 ]
 

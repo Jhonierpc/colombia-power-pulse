@@ -1,0 +1,36 @@
+{
+  "Metric": {
+    "Id": "ListadoEmbalses",
+    "Name": "Listado de embalses por Sistema"
+  },
+  "Items": [
+    {
+      "Date": "2026-12-30",
+      "ListEntities": [
+        {
+          "Id": "Sistema",
+          "Values": {
+            "Code": "AGREGADO",
+            "Name": "AGREGADO BOGOTA",
+            "HydroRegion": "CENTRO",
+            "Status": "ACTIVO"
+          }
+        }
+      ]
+    },
+    {
+      "Date": "2026-12-30",
+      "ListEntities": [
+        {
+          "Id": "Sistema",
+          "Values": {
+            "Code": "AGREGADO",
+            "Name": "AGREGADO BOGOTA",
+            "HydroRegion": "CENTRO",
+            "Status": "ACTIVO"
+          }
+        }
+      ]
+    }
+  ]
+}

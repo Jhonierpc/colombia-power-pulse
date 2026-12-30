@@ -1,0 +1,28 @@
+{
+  "Metric": {
+    "Id": "DemaSIN",
+    "Name": "Demanda Energia SIN por Sistema",
+    "StartDate": "2026-12-01T00:00:00",
+    "EndDate": "2026-12-02T00:00:00"
+  },
+  "Items": [
+    {
+      "Date": "2026-12-01",
+      "DailyEntities": [
+        {
+          "Id": "Sistema",
+          "Value": "259396214.55000"
+        }
+      ]
+    },
+    {
+      "Date": "2026-12-02",
+      "DailyEntities": [
+        {
+          "Id": "Sistema",
+          "Value": "260854795.47000"
+        }
+      ]
+    }
+  ]
+}

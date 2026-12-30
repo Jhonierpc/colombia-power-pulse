@@ -2,6 +2,7 @@ name: power_pulse
 version: "1.0.0"
 profile: power_pulse
 model-paths: [models]
+test-paths: [tests]
 models:
   power_pulse:
     +materialized: table

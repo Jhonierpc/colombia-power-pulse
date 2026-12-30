@@ -1,0 +1,27 @@
+{
+  "Metric": {
+    "Id": "ListadoRecursos",
+    "Name": "Listado Recursos con atributos por Sistema"
+  },
+  "Items": [
+    {
+      "Date": "2026-12-30",
+      "ListEntities": [
+        {
+          "Id": "Sistema",
+          "Values": {
+            "Code": "5NKL",
+            "Name": "AGPE EDUARDO CADAVID",
+            "Type": "Solar",
+            "Disp": "NO DESPACHADO CENTRALMENTE",
+            "RecType": "AUTOG PEQ. ESCALA",
+            "CompanyCode": "GNCC",
+            "EnerSource": "RAD SOLAR",
+            "OperStartdate": "2026-03-21",
+            "State": "Operacion"
+          }
+        }
+      ]
+    }
+  ]
+}

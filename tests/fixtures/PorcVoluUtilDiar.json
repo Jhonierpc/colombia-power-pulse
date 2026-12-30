@@ -1,0 +1,30 @@
+{
+  "Metric": {
+    "Id": "PorcVoluUtilDiar",
+    "Name": "Volumen Útil  diario % por Embalse",
+    "StartDate": "2026-12-01T00:00:00",
+    "EndDate": "2026-12-02T00:00:00"
+  },
+  "Items": [
+    {
+      "Date": "2026-12-01",
+      "DailyEntities": [
+        {
+          "Id": "Embalse",
+          "Name": "AGREGADO BOGOTA",
+          "Value": 0.63862
+        }
+      ]
+    },
+    {
+      "Date": "2026-12-01",
+      "DailyEntities": [
+        {
+          "Id": "Embalse",
+          "Name": "ALTOANCHICAYA",
+          "Value": 0.30723
+        }
+      ]
+    }
+  ]
+}

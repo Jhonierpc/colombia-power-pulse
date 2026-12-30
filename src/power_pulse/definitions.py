@@ -1,56 +1,67 @@
-"""Run the local price pipeline from the repository root."""
+"""Daily XM assets and per-entity freshness checks."""
 
-import hashlib
-from datetime import datetime, timedelta
-from pathlib import Path
-from zoneinfo import ZoneInfo
+from datetime import timedelta
 
 import dagster as dg
-from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
-from deltalake import DeltaTable
 
-from power_pulse.ingestion import BRONZE, ingest
-from power_pulse.silver import publish
-
-project = DbtProject(project_dir=Path.cwd(), profiles_dir=Path.cwd())
-project.preparer.prepare(project)
+from power_pulse.ingestion import METRICS
+from power_pulse.pipeline import Lake, daily_window, ingest, today
+from power_pulse.silver import compile_models
 
 
-@dg.asset(key=["bronze", "prices"])
-def raw_prices() -> dg.MaterializeResult:
-    end = datetime.now(ZoneInfo("America/Bogota")).date() - timedelta(days=3)
-    start = end - timedelta(days=2)
-    count = ingest(start, end)
-    return dg.MaterializeResult(
-        metadata={"start": str(start), "end": str(end), "new_responses": count}
-    )
+@dg.resource
+def lake(_context):
+    return Lake.configured()
 
 
-@dg.asset_check(asset=raw_prices, blocking=True)
-def verify_responses() -> dg.AssetCheckResult:
-    rows = DeltaTable(str(BRONZE)).to_pyarrow_table(
-        columns=["response_json", "sha256"], engine="datafusion"
-    )
-    valid = all(
-        hashlib.sha256(row["response_json"].encode()).hexdigest() == row["sha256"]
-        for row in rows.to_pylist()
-    )
-    return dg.AssetCheckResult(passed=rows.num_rows > 0 and valid)
+@dg.resource
+def models(_context):
+    return compile_models()
 
 
-@dbt_assets(manifest=project.manifest_path)
-def price_models(context: dg.AssetExecutionContext, dbt: DbtCliResource):
-    yield from dbt.cli(["build"], context=context).stream()
+def metric_asset(metric):
+    @dg.asset(key=["silver", metric.key], required_resource_keys={"lake", "models"})
+    def load(context: dg.AssetExecutionContext):
+        start, end = daily_window(metric, today())
+        runs = ingest(
+            context.resources.lake, metric, start, end, context.resources.models
+        )
+        latest = runs[-1]["latest_day"]
+        return dg.MaterializeResult(
+            metadata={"start": str(start), "end": str(end), "latest_day": str(latest)}
+        )
+
+    return load
 
 
-@dg.asset(key=["silver", "prices"], deps=[price_models])
-def silver_prices() -> dg.MaterializeResult:
-    return dg.MaterializeResult(metadata={"rows": publish()})
+def freshness_check(metric, asset):
+    @dg.asset_check(asset=asset, name="freshness", required_resource_keys={"lake"})
+    def freshness(context: dg.AssetCheckExecutionContext):
+        expected = today() - timedelta(days=metric.lag)
+        runs = context.resources.lake.read(
+            "audit/runs",
+            [
+                ("metric", "=", metric.name),
+                ("entity", "=", metric.entity),
+                ("status", "=", "success"),
+            ],
+        )
+        latest = max((row["latest_day"] for row in runs), default=None)
+        return dg.AssetCheckResult(
+            passed=latest is not None and latest >= expected,
+            metadata={"expected": str(expected), "latest": str(latest)},
+        )
+
+    return freshness
 
 
+assets = [metric_asset(metric) for metric in METRICS]
 defs = dg.Definitions(
-    assets=[raw_prices, price_models, silver_prices],
-    asset_checks=[verify_responses],
-    resources={"dbt": DbtCliResource(project_dir=project)},
-    jobs=[dg.define_asset_job("daily_prices", executor_def=dg.in_process_executor)],
+    assets=assets,
+    asset_checks=[
+        freshness_check(metric, asset)
+        for metric, asset in zip(METRICS, assets, strict=True)
+    ],
+    resources={"lake": lake, "models": models},
+    jobs=[dg.define_asset_job("daily_xm", executor_def=dg.in_process_executor)],
 )

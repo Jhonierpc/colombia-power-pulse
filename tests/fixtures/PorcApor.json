@@ -1,0 +1,30 @@
+{
+  "Metric": {
+    "Id": "PorcApor",
+    "Name": "Aportes % por Rio",
+    "StartDate": "2026-12-01T00:00:00",
+    "EndDate": "2026-12-02T00:00:00"
+  },
+  "Items": [
+    {
+      "Date": "2026-12-01",
+      "DailyEntities": [
+        {
+          "Id": "Rio",
+          "Name": "A. SAN LORENZO",
+          "Value": 0.59751
+        }
+      ]
+    },
+    {
+      "Date": "2026-12-01",
+      "DailyEntities": [
+        {
+          "Id": "Rio",
+          "Name": "ALTOANCHICAYA",
+          "Value": 0.62328
+        }
+      ]
+    }
+  ]
+}
